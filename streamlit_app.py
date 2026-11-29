@@ -11,4 +11,4 @@ if user in moderator_id:
 elif user in authorized_id:
     pass
 else: 
-    print("Not a valid user, please try again")
+    st.error("Not a valid user, please try again")
