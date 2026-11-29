@@ -6,3 +6,9 @@ user = st.text_input("What is your exact ID number")
 moderator_id = ["1234", "1111"]
 authorized_id = ["2222","3333","4444"]
 
+if user in moderator_id:
+    pass
+elif user in authorized_id:
+    pass
+else: 
+    print("Not a valid user, please try again")
