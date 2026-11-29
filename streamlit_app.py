@@ -8,9 +8,9 @@ authorized_id = ["2222","3333","4444"]
 
 if user in moderator_id:
     def moderator_screen():
-    st.title("Moderator Dashboard")
+        st.title("Moderator Dashboard")
 elif user in authorized_id:
     def voulenteer_screen():
-    st.title("Voulenteer Dashboard")
+        st.title("Voulenteer Dashboard")
 else: 
     st.error("Not a valid user, please try again")
