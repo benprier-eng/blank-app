@@ -7,9 +7,9 @@ moderator_id = ["1234", "1111"]
 authorized_id = ["2222","3333","4444"]
 
 def moderator_screen():
-    st.title(“Moderator Dashboard”)
+    st.title("Moderator Dashboard")
 def voulenteer_screen():
-    st.title(“Voulenteer Dashboard”)
+    st.title("Voulenteer Dashboard")
 
 if user in moderator_id:
     moderator_screen()
