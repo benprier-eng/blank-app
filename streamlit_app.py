@@ -1,9 +1,12 @@
 import streamlit as st
 st.set_page_config (page_title="Sign in to get started." , layout="centered")
-user = st.text_input("What is your exact ID number")
+
+user = loading_screen()
 
 def loading_screen():
     st.title("Sign in to get started.")
+    user = st.text_input("What is your exact ID number")
+    return user
 def moderator_screen():
     st.title("Moderator Dashboard")
 def voulenteer_screen():
@@ -12,9 +15,7 @@ def voulenteer_screen():
 moderator_id = ["1234", "1111"]
 authorized_id = ["2222","3333","4444"]
 
-loading_screen()
-
-if user in moderator_id:
+elif user in moderator_id:
     moderator_screen()
 
 elif user in authorized_id:
