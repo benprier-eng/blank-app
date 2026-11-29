@@ -7,7 +7,7 @@ def loading_screen():
     return user
 
     if st.button("Log in"):
-    return user
+        return user
 
 def moderator_screen():
     st.title("Moderator Dashboard")
