@@ -7,8 +7,10 @@ moderator_id = ["1234", "1111"]
 authorized_id = ["2222","3333","4444"]
 
 if user in moderator_id:
-    pass
+    def moderator_screen():
+    st.title("Moderator Dashboard")
 elif user in authorized_id:
-    pass
+    def voulenteer_screen():
+    st.title("Voulenteer Dashboard")
 else: 
     st.error("Not a valid user, please try again")
