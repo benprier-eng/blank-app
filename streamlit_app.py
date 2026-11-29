@@ -1,5 +1,4 @@
-import streamlit as st
+Import streamlit as st
+St.set_page_config (layout=”centered”, page_title=”Sign in to get started.”)
+st.title(“Sign in to get started.”)
 
-st.set_page_config(page_title="Church Inventory", layout="centered")
-
-st.title("Church Inventory")
