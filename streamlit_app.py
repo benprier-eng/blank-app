@@ -12,6 +12,8 @@ def voulenteer_screen():
 moderator_id = ["1234", "1111"]
 authorized_id = ["2222","3333","4444"]
 
+loading_screen()
+
 if user in moderator_id:
     moderator_screen()
 
