@@ -1,9 +1,9 @@
 import streamlit as st
 st.set_page_config (page_title="Sign in to get started." , layout="centered")
+user = st.text_input("What is your exact ID number")
 
 def loading_screen():
     st.title("Sign in to get started.")
-    user = st.text_input("What is your exact ID number")
 def moderator_screen():
     st.title("Moderator Dashboard")
 def voulenteer_screen():
