@@ -5,6 +5,10 @@ def loading_screen():
     st.title("Sign in to get started.")
     user = st.text_input("What is your exact ID number")
     return user
+
+    if st.button(“Log in”):
+        return user
+
 def moderator_screen():
     st.title("Moderator Dashboard")
 def voulenteer_screen():
