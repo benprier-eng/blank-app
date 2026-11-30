@@ -12,7 +12,7 @@ def loading_screen():
 def moderator_screen():
     st.title("Moderator Dashboard")
 def voulenteer_screen():
-    st.title("Voulenteer Dashboard")
+    st.title("Volunteer Dashboard")
 
 if "page" not in st.session_state:
     st.session_state["page"] = "login"
