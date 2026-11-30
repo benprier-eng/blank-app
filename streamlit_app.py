@@ -16,14 +16,16 @@ def voulenteer_screen():
 
 if "page" not in st.session_state:
     st.session_state["page"] = "login"
-
+    
+if st.session_state["page"] == "login":
     user = loading_screen()
 
     if user in moderator_id:
         st.session_state["page"] = "moderator"
+        st.rerun()
 
     elif user in authorized_id:
-        st.session_state["page"] = "moderator"
+        st.session_state["page"] = "volunteer"
         st.rerun()
 
     elif user != "":
