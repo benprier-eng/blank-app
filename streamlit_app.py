@@ -31,14 +31,12 @@ if st.session_state["page"] == "login":
 
     if user in moderator_id:
         st.session_state["page"] = "moderator"
-		st.session_state ["Last activity"] = time.time()
-		activity_check()
+        record_activity()
         st.rerun()
 
     elif user in authorized_id:
         st.session_state["page"] = "volunteer"
-		st.session_state ["Last activity"] = time.time()
-		activity_check()
+        record_activity()
         st.rerun()
 
     elif user != "":
@@ -46,11 +44,11 @@ if st.session_state["page"] == "login":
 
 elif st.session_state["page"] == "moderator":
     moderator_screen()
-	st.rerun()
+    activity_check()
 
 elif st.session_state["page"] == "volunteer":
     voulenteer_screen()
-	st.rerun()
+    activity_check()
 else: 
     st.error("Not a valid user, please try again")
  
