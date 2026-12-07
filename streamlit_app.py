@@ -1,4 +1,5 @@
 import streamlit as st
+import time 
 st.set_page_config (page_title="Sign in to get started." , layout="centered")
 
 moderator_id = ["1234", "1111"]
@@ -13,7 +14,9 @@ def moderator_screen():
     st.title("Moderator Dashboard")
 def voulenteer_screen():
     st.title("Volunteer Dashboard")
-
+def record_activity():
+	st.session_state ["Last activity"] = time.time()
+	
 @st.fragment(run_every = "5s")
 def activity_check():
 	elapsed_time = time.time() - st.session_state ["Last activity"]
@@ -21,22 +24,19 @@ def activity_check():
 		st.session_state["page"] = "login"
 		st.rerun()
 
-def record_activity():
-	st.session_state ["Last activity"] = time.time()
-
-
 if "page" not in st.session_state:
     st.session_state["page"] = "login"
-    
 if st.session_state["page"] == "login":
     user = loading_screen()
 
     if user in moderator_id:
         st.session_state["page"] = "moderator"
+	    st.session_state ["Last activity"] = time.time()
         st.rerun()
 
     elif user in authorized_id:
         st.session_state["page"] = "volunteer"
+    	st.session_state ["Last activity"] = time.time()
         st.rerun()
 
     elif user != "":
@@ -44,9 +44,11 @@ if st.session_state["page"] == "login":
 
 elif st.session_state["page"] == "moderator":
     moderator_screen()
+	activity_check()
 
 elif st.session_state["page"] == "volunteer":
     voulenteer_screen()
+	activity_check()
 else: 
     st.error("Not a valid user, please try again")
  
