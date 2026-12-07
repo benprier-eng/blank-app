@@ -14,6 +14,17 @@ def moderator_screen():
 def voulenteer_screen():
     st.title("Volunteer Dashboard")
 
+@st.fragment(run_every = “5s”):
+def activity_check():
+elapsed_time = time.time() - st.session_state [“Last activity”]
+if elapsed_time >= 60:
+		st.session_state[“page”] = “login”
+		st.rerun()
+
+def record_activity():
+	st.session_state [“Last activity”] = time.time()
+
+
 if "page" not in st.session_state:
     st.session_state["page"] = "login"
     
