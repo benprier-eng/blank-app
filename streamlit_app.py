@@ -16,6 +16,11 @@ def voulenteer_screen():
     st.title("Volunteer Dashboard")
 def record_activity():
 	st.session_state ["Last activity"] = time.time()
+def logout()
+	st.session_state ["page"] = "login"
+	st.session_state.pop("Last activity")
+	st.rerun
+
 	
 @st.fragment(run_every = "5s")
 def activity_check():
