@@ -19,7 +19,7 @@ def record_activity():
 def logout():
 	st.session_state ["page"] = "login"
 	st.session_state.pop("Last activity")
-	st.rerun
+	st.rerun()
 
 	
 @st.fragment(run_every = "5s")
@@ -37,7 +37,6 @@ if st.session_state["page"] == "login":
     if user in moderator_id:
         st.session_state["page"] = "moderator"
         record_activity()
-        st.button(on_click = logout)
         st.rerun()
 
     elif user in authorized_id:
@@ -50,10 +49,12 @@ if st.session_state["page"] == "login":
 
 elif st.session_state["page"] == "moderator":
     moderator_screen()
+    st.button(on_click = logout)
     activity_check()
 
 elif st.session_state["page"] == "volunteer":
     voulenteer_screen()
+    st.button(on_click = logout)
     activity_check()
 else: 
     st.error("Not a valid user, please try again")
