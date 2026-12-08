@@ -20,7 +20,7 @@ def record_activity():
 @st.fragment(run_every = "5s")
 def activity_check():
 	elapsed_time = time.time() - st.session_state ["Last activity"]
-	if elapsed_time >= 60:
+	if elapsed_time >= 5:
 		st.session_state["page"] = "login"
 		st.rerun()
 
