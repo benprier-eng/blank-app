@@ -43,7 +43,6 @@ if st.session_state["page"] == "login":
     elif user in authorized_id:
         st.session_state["page"] = "volunteer"
         record_activity()
-		st.button(on_click = logout)
         st.rerun()
 
     elif user != "":
