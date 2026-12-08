@@ -49,7 +49,7 @@ if st.session_state["page"] == "login":
 
 elif st.session_state["page"] == "moderator":
     moderator_screen()
-    st.button()
+    st.button("logout" = on_click)
     activity_check()
 
 elif st.session_state["page"] == "volunteer":
