@@ -49,12 +49,12 @@ if st.session_state["page"] == "login":
 
 elif st.session_state["page"] == "moderator":
     moderator_screen()
-    st.button(on_click = logout)
+    st.button()
     activity_check()
 
 elif st.session_state["page"] == "volunteer":
     voulenteer_screen()
-    st.button(on_click = logout)
+    st.button()
     activity_check()
 else: 
     st.error("Not a valid user, please try again")
